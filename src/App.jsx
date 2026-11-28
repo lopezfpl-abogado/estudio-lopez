@@ -4050,7 +4050,7 @@ const EntrevistaEvaluacionView = ({ navigateTo }) => {
     {
       icon: <Users className="h-6 w-6 text-amber-600" />,
       titulo: 'Discreción',
-      desc: 'No uso redes sociales ni miro estados de WhatsApp. Sé de mis clientes lo que hace falta para su asunto, nada más.',
+      desc: 'No sigo a mis clientes en redes sociales ni miro sus estados de WhatsApp. Sé de ellos lo que hace falta para su asunto, nada más.',
     },
   ];
 
