@@ -3714,12 +3714,12 @@ const App = () => {
             <img
                 src="/marca-web-encabezado.png"
                 alt="Abogado Juan Fernando López"
-                className="h-10 lg:h-12 xl:h-14 w-auto"
+                className="h-10 xl:h-12 w-auto"
               />
             </div>
 
             {/* Desktop Menu */}
-            <nav className="hidden md:flex space-x-7 items-center">
+            <nav className="hidden xl:flex space-x-6 items-center whitespace-nowrap ml-8">
               <button onClick={() => navigateTo('home')} className={`hover:text-amber-400 transition-colors ${currentView === 'home' ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Inicio</button>
 
               {/* Dropdown Servicios */}
@@ -3758,7 +3758,7 @@ const App = () => {
             </nav>
 
             {/* Mobile Menu Button */}
-            <div className="md:hidden flex items-center">
+            <div className="xl:hidden flex items-center">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 className="text-gray-300 hover:text-white"
@@ -3771,7 +3771,7 @@ const App = () => {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-slate-800 border-t border-slate-700">
+          <div className="xl:hidden bg-slate-800 border-t border-slate-700">
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
               <button onClick={() => navigateTo('home')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Inicio</button>
 
