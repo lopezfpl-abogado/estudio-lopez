@@ -3712,18 +3712,10 @@ const App = () => {
               onClick={() => navigateTo('home')}
             >
             <img
-                src="/logo-estudio-lopez.png"
-                alt="Estudio Jurídico Juan Fernando López"
-                className="h-14 w-auto"
+                src="/marca-web-encabezado.png"
+                alt="Abogado Juan Fernando López"
+                className="h-10 lg:h-12 xl:h-14 w-auto"
               />
-              <div className="hidden sm:flex flex-col leading-tight ml-4 pl-4 border-l border-linea">
-                <span className="font-display text-2xl text-claro">
-                  Gestión Jurídica
-                </span>
-                <span className="font-display italic text-xl text-cobre-claro -mt-1">
-                  Virtual
-                </span>
-              </div>
             </div>
 
             {/* Desktop Menu */}
