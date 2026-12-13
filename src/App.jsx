@@ -23,7 +23,8 @@ import {
   ArrowLeft,
   Share2,
   Copy,
-  BookOpen
+  BookOpen,
+  MapPin
 } from 'lucide-react';
 
 // Foto de perfil (embebida como data URI para que renderice en el artifact)
@@ -32,6 +33,10 @@ const profilePhoto = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAU
 // Configuración global de WhatsApp
 const WHATSAPP_NUMBER = "5492216180192";
 const WHATSAPP_DEFAULT_MSG = "Hola Dr. López, vi su sitio y quería hacerle una consulta.";
+
+// Mensajes pre-cargados por tema: la persona completa los datos antes de enviar
+const WHATSAPP_MSG_SUCESIONES = "Hola Dr. López, quiero consultar por una sucesión.\nÚltimo domicilio de la persona fallecida (ciudad): \nCantidad de herederos: \nBienes (casa, auto, cuenta, otros): ";
+const WHATSAPP_MSG_JUBILACIONES = "Hola Dr. López, quiero consultar por una jubilación.\nEdad: \nAportes en (ANSES, IPS o ambos): \nAños aportados (aproximado): ";
 
 const buildWhatsAppUrl = (message) => {
   const text = message || WHATSAPP_DEFAULT_MSG;
@@ -3672,6 +3677,15 @@ const App = () => {
   const [currentSlug, setCurrentSlug] = useState(initialState.slug);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  // Título de la pestaña según la página (el de la portada viene de index.html)
+  useEffect(() => {
+    const TITULOS = {
+      sucesiones: 'Sucesiones en la Provincia de Buenos Aires | Abogado Juan Fernando López',
+    };
+    if (!window.__tituloBase) window.__tituloBase = document.title;
+    document.title = TITULOS[currentView] || window.__tituloBase;
+  }, [currentView]);
+
   // Escuchar el botón atrás/adelante del navegador
   useEffect(() => {
     const handlePopState = () => {
@@ -3799,7 +3813,8 @@ const App = () => {
       <main className="flex-grow">
         {currentView === 'home' && <HomeView navigateTo={navigateTo} />}
         {currentView === 'jubilaciones' && <JubilacionesView navigateTo={navigateTo} />}
-        {currentView === 'sucesiones' && <ServiceDetailView title="Sucesiones" icon={<FileText className="h-12 w-12 text-amber-600" />} body={TEXTO_SUCESIONES} navigateTo={navigateTo} showPortalAccess />}
+        {currentView === 'sucesiones' && <ServiceDetailView title="Sucesiones" icon={<FileText className="h-12 w-12 text-amber-600" />} body={TEXTO_SUCESIONES} navigateTo={navigateTo} showPortalAccess whatsappMessage={WHATSAPP_MSG_SUCESIONES} />}
+        {currentView === 'sucesiones' && <CoberturaSucesiones />}
         {currentView === 'sucesiones' && <EtapasSucesion />}
         {currentView === 'sucesiones' && <DocumentacionSucesiones />}
         {currentView === 'sucesiones' && <PreguntasSucesion />}
@@ -4303,7 +4318,7 @@ const JubilacionesView = ({ navigateTo }) => {
                 Contame tu situación o sacate una duda: escribime. Te atiende una persona real, no un robot de respuestas automáticas.
               </p>
               <a
-                href={buildWhatsAppUrl("Hola Dr. López, quería hacerle una consulta sobre jubilaciones.")}
+                href={buildWhatsAppUrl(WHATSAPP_MSG_JUBILACIONES)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-green-500 hover:bg-green-600 text-white font-medium px-6 py-3 rounded-md transition-colors inline-flex items-center justify-center shadow-md"
@@ -4380,6 +4395,24 @@ const SucesionesBanner = ({ navigateTo }) => (
 );
 
 // Etapas del trámite sucesorio
+// Cobertura provincial de las sucesiones
+const CoberturaSucesiones = () => (
+  <section className="bg-slate-50 pb-16">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-8 md:p-10">
+        <h2 className="text-3xl font-serif font-bold text-slate-900 mb-4">Sucesiones en toda la Provincia de Buenos Aires</h2>
+        <p className="text-slate-700 leading-relaxed text-base md:text-lg mb-5">
+          La sucesión se inicia en el juzgado del último domicilio de la persona fallecida. Estoy matriculado en el Colegio de Abogados de Dolores y tomo sucesiones en toda la Provincia. El expediente es electrónico y, cuando hace falta ir al juzgado, voy yo.
+        </p>
+        <p className="flex items-start text-slate-600 leading-relaxed text-base border-t border-slate-200 pt-5">
+          <MapPin className="h-5 w-5 text-amber-600 mr-3 mt-0.5 flex-shrink-0" />
+          <span>Si el último domicilio estuvo en CABA o en otra provincia, consultame igual: te explico cómo se encara en esa jurisdicción y lo vemos juntos.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+);
+
 const EtapasSucesion = () => {
   const etapas = [
     { titulo: 'Inicio', desc: 'Presentación ante el juzgado del último domicilio del causante, con la partida de defunción y las que acreditan el vínculo.' },
@@ -4436,7 +4469,7 @@ const PreguntasSucesion = () => {
     },
     {
       q: '¿Tengo que viajar al juzgado?',
-      a: 'No. El expediente es electrónico y las reuniones pueden hacerse por videollamada. Tomo sucesiones en toda la Provincia de Buenos Aires.',
+      a: 'No. El expediente es electrónico y las reuniones pueden hacerse por videollamada. Si hace falta presentarse en el juzgado, lo hago yo. Tomo sucesiones en toda la Provincia de Buenos Aires.',
     },
   ];
   return (
@@ -4554,7 +4587,7 @@ const DocumentacionSucesiones = () => {
           <p className="text-slate-700 text-base md:text-lg mb-1">¿Ya reuniste parte de esta documentación?</p>
           <p className="text-slate-500 text-sm mb-4">Escribime y coordinamos una reunión para suscribir los escritos iniciales.</p>
           <a
-            href={buildWhatsAppUrl("Hola Dr. López, quería consultarle por una sucesión y ya estoy reuniendo la documentación.")}
+            href={buildWhatsAppUrl(WHATSAPP_MSG_SUCESIONES)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center text-green-600 hover:text-green-700 font-medium transition-colors"
@@ -4568,7 +4601,7 @@ const DocumentacionSucesiones = () => {
   );
 };
 
-const ServiceDetailView = ({ title, icon, body, navigateTo, showPortalAccess }) => {
+const ServiceDetailView = ({ title, icon, body, navigateTo, showPortalAccess, whatsappMessage }) => {
   const paragraphs = body.split('\n\n');
   return (
     <div className="py-16 bg-slate-50 min-h-[60vh]">
@@ -4588,7 +4621,7 @@ const ServiceDetailView = ({ title, icon, body, navigateTo, showPortalAccess }) 
         </div>
         <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
           <a
-            href={buildWhatsAppUrl("Hola Dr. López, vi su sitio y quería hacerle una consulta sobre " + title + ".")}
+            href={buildWhatsAppUrl(whatsappMessage || ("Hola Dr. López, vi su sitio y quería hacerle una consulta sobre " + title + "."))}
             target="_blank"
             rel="noopener noreferrer"
             className="bg-green-500 hover:bg-green-600 text-white px-8 py-3 rounded-md font-medium text-lg transition-all inline-flex items-center shadow-md"
