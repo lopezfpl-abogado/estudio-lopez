@@ -4247,111 +4247,203 @@ const EntrevistaEvaluacionView = ({ navigateTo }) => {
 };
 
 const JubilacionesView = ({ navigateTo }) => {
-  const fortalezas = [
+  const [abierta, setAbierta] = useState(null);
+
+  const tramites = [
+    { titulo: 'Jubilación ordinaria en el IPS', desc: 'Para agentes de la administración pública provincial y docentes de gestión estatal y privada.' },
+    { titulo: 'Jubilación docente', desc: 'En el IPS o en la ANSES, según dónde se hicieron los aportes.' },
+    { titulo: 'Jubilación en la ANSES', desc: 'Régimen general y regímenes especiales.' },
+    { titulo: 'Reconocimiento de servicios y cómputos', desc: 'Para sumar los años aportados en otra caja.' },
+    { titulo: 'Elección de la caja que otorga el beneficio', desc: 'Cuando hay aportes al IPS y a la ANSES (régimen de reciprocidad).' },
+    { titulo: 'Jubilación por invalidez y por edad avanzada', desc: '' },
+    { titulo: 'Pensión por fallecimiento', desc: '' },
+    { titulo: 'Reclamos de reajuste y revisión del haber', desc: 'Por vía administrativa o judicial.' },
+  ];
+
+  const pasos = [
+    { titulo: 'Primera consulta', desc: 'Me contás tu edad, dónde trabajaste y cuántos años aportaste, aunque sea aproximado.' },
+    { titulo: 'Revisión de aportes', desc: 'Revisamos la historia laboral de la ANSES y la certificación de servicios del IPS, y detectamos períodos faltantes o mal cargados.' },
+    { titulo: 'Estrategia', desc: 'Definimos qué caja otorga el beneficio, la fecha y la forma de cese, y si hace falta reconocer servicios en otra caja.' },
+    { titulo: 'Inicio', desc: 'Presentamos el trámite ante el organismo con la documentación completa.' },
+    { titulo: 'Seguimiento', desc: 'Controlo el expediente hasta la resolución y el primer cobro. Lo podés seguir desde el Portal del Cliente.' },
+    { titulo: 'Control del haber', desc: 'Verificamos que la liquidación sea correcta y, si no lo es, reclamamos.' },
+  ];
+
+  const documentacion = [
+    'DNI.',
+    'Historia laboral de la ANSES (se descarga desde Mi ANSES) o la constancia que tengas.',
+    'Recibos de sueldo, sobre todo los del cargo de mayor jerarquía que hayas tenido.',
+    'Certificados de servicios o constancias de otros trabajos.',
+    'Docentes: constancias de cargos y horas cátedra.',
+    'Si ya cobrás: el último recibo del haber y la resolución que te otorgó el beneficio.',
+    'Para una pensión: partida de defunción y las partidas que acreditan el vínculo.',
+  ];
+
+  const preguntas = [
     {
-      icon: <Scale className="h-6 w-6 text-amber-600" />,
-      titulo: 'Experiencia y sentido común',
-      desc: 'No veo expedientes; veo personas. Pongo a tu servicio décadas de trayectoria jurídica para analizar tu caso real, sin falsas promesas, buscando siempre el camino más eficiente y favorable para vos.',
+      q: '¿Qué caja me jubila si aporté al IPS y a la ANSES?',
+      a: 'Por el régimen de reciprocidad, en general otorga el beneficio la caja donde tenés más años de servicios con aportes, y la otra reconoce los servicios. Conviene revisarlo antes de iniciar, porque cambia los requisitos y el haber.',
     },
     {
-      icon: <Send className="h-6 w-6 text-amber-600" />,
-      titulo: 'Gestión tecnológica avanzada',
-      desc: 'El sistema es digital y yo trabajo con él todos los días. Utilizo herramientas actuales para acelerar la presentación de tus documentos, hacer seguimientos en tiempo real y evitar que tu trámite quede archivado en el olvido de una plataforma.',
+      q: '¿Puedo jubilarme si me faltan años de aportes?',
+      a: 'Depende del régimen y de las normas vigentes al momento del trámite. En el IPS existe, por ejemplo, la jubilación por edad avanzada. Lo vemos con tu historia laboral a la vista.',
     },
     {
-      icon: <Shield className="h-6 w-6 text-amber-600" />,
-      titulo: 'Tranquilidad de principio a fin',
-      desc: 'Te acompaño desde el primer día hasta que cobrás tu primer haber o lográs el reajuste que te corresponde, explicándote cada paso en un lenguaje claro, sin tecnicismos innecesarios.',
+      q: '¿Tengo que dejar de trabajar para iniciar el trámite?',
+      a: 'No siempre. En el IPS, los docentes pueden iniciar el trámite y seguir trabajando hasta que salga la resolución. En otros casos hay que cesar primero. Te explico qué opción te conviene.',
+    },
+    {
+      q: '¿Cuánto tarda?',
+      a: 'Depende del organismo y de que la documentación esté completa. Empezar con los aportes revisados evita buena parte de las demoras.',
+    },
+    {
+      q: '¿Tengo que ir a alguna oficina?',
+      a: 'La mayoría de los trámites se hacen en forma digital. Si hace falta presentarse, te aviso con tiempo.',
+    },
+    {
+      q: 'Ya me jubilé y creo que cobro mal. ¿Se puede revisar?',
+      a: 'Sí. Revisamos la liquidación y, si corresponde, reclamamos el reajuste por vía administrativa o judicial.',
     },
   ];
 
+  // Datos estructurados de preguntas frecuentes (para que Google pueda mostrarlas)
+  const faqJsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: preguntas.map((p) => ({
+      '@type': 'Question',
+      name: p.q,
+      acceptedAnswer: { '@type': 'Answer', text: p.a },
+    })),
+  });
+
   return (
     <div className="bg-slate-50 min-h-screen">
-      {/* Hero */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
+
+      {/* Encabezado */}
       <section className="bg-gradient-to-br from-slate-900 to-slate-800 text-white py-16 md:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-amber-500/15 rounded-2xl mb-6">
             <Clock className="h-8 w-8 text-amber-400" />
           </div>
           <h1 className="text-4xl md:text-5xl font-serif font-bold mb-6 leading-tight">
-            El respaldo que necesitás.<br />La tranquilidad que merecés.
+            Jubilaciones y pensiones en el IPS y la ANSES
           </h1>
-          <p className="text-lg md:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto">
-            Iniciar tu camino hacia la jubilación o reclamar lo que legítimamente te corresponde no tiene por qué ser una carga llena de dudas, esperas y burocracia. Estás ante una nueva etapa de la vida, y tu única ocupación debería ser disfrutarla.
+          <p className="text-lg md:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto mb-8">
+            Trámites jubilatorios y de pensión ante el Instituto de Previsión Social de la Provincia de Buenos Aires (IPS) y la ANSES, y reclamos por haberes mal liquidados. En cada paso te explico qué corresponde hacer y qué necesito de vos.
           </p>
+          <a
+            href={buildWhatsAppUrl(WHATSAPP_MSG_JUBILACIONES)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-green-500 hover:bg-green-600 text-white font-medium px-8 py-3 rounded-md transition-colors inline-flex items-center justify-center shadow-lg text-lg"
+          >
+            <WhatsAppIcon className="h-6 w-6 mr-2" />
+            Consultar por WhatsApp
+          </a>
         </div>
       </section>
 
-      {/* Por qué acompañado */}
+      {/* Qué trámites atiendo */}
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-serif font-bold text-slate-900 mb-4 text-center">
-            ¿Por qué hacer tu trámite acompañado?
-          </h2>
-          <p className="text-slate-600 leading-relaxed text-center max-w-3xl mx-auto mb-4">
-            Hoy los organismos previsionales migraron casi por completo al entorno digital. Lo que prometía ser "más fácil" a veces se transforma en pantallas que fallan, claves que se bloquean y expedientes virtuales que parecen estancados en el sistema.
-          </p>
-          <p className="text-slate-700 font-medium text-center mb-10">
-            Ahí es donde marco la diferencia para que no estés solo:
-          </p>
-
-          <div className="space-y-6">
-            {fortalezas.map((f, i) => (
-              <div key={i} className="flex items-start bg-slate-50 rounded-xl p-6 border border-slate-200">
-                <div className="bg-amber-50 rounded-lg w-12 h-12 flex items-center justify-center mr-4 border border-amber-100 flex-shrink-0">
-                  {f.icon}
-                </div>
+          <h2 className="text-3xl font-serif font-bold text-slate-900 mb-8 text-center">Qué trámites atiendo</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {tramites.map((t, i) => (
+              <div key={i} className="flex items-start bg-slate-50 rounded-lg p-5 border border-slate-200">
+                <CheckCircle className="h-5 w-5 text-amber-500 mr-3 mt-0.5 flex-shrink-0" />
                 <div>
-                  <h3 className="text-lg font-serif font-bold text-slate-900 mb-1.5">{f.titulo}</h3>
-                  <p className="text-slate-600 leading-relaxed">{f.desc}</p>
+                  <h3 className="font-semibold text-slate-900">{t.titulo}</h3>
+                  {t.desc && <p className="text-sm text-slate-600 leading-relaxed mt-1">{t.desc}</p>}
                 </div>
               </div>
             ))}
           </div>
-
-          <p className="text-center text-xl md:text-2xl font-serif font-bold text-slate-900 mt-12">
-            Hagamos que el sistema trabaje para vos, no en tu contra.
-          </p>
         </div>
       </section>
 
-      {/* Dos opciones de contacto */}
-      <section className="py-16 bg-slate-50">
+      {/* Paso a paso */}
+      <section className="bg-slate-50 py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h2 className="text-3xl font-serif font-bold text-slate-900 mb-3">Empezar es muy simple</h2>
-            <p className="text-slate-600 leading-relaxed max-w-2xl mx-auto">
-              Ya diste el paso más importante; ahora dejá el resto en mis manos. No tenés que llenar formularios largos ni entender de sistemas complejos. Escribime por WhatsApp. Si me escribís un día hábil antes de las 14 hs, te contesto ese mismo día; si no, el día hábil siguiente.
-            </p>
-          </div>
-
-          <div className="max-w-xl mx-auto mt-10">
-            {/* Opción WhatsApp */}
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 flex flex-col">
-              <div className="flex items-center mb-3">
-                <div className="bg-green-50 rounded-lg w-11 h-11 flex items-center justify-center mr-3">
-                  <WhatsAppIcon className="h-6 w-6 text-green-600" />
+          <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-8 md:p-10">
+            <h2 className="text-3xl font-serif font-bold text-slate-900 mb-8">Cómo es el trámite, paso a paso</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {pasos.map((e, i) => (
+                <div key={i} className="bg-slate-50 rounded-lg p-5 border border-slate-100">
+                  <div className="flex items-center mb-2">
+                    <div className="w-8 h-8 bg-amber-500 text-slate-900 rounded-full flex items-center justify-center font-bold text-sm mr-3 flex-shrink-0">
+                      {i + 1}
+                    </div>
+                    <h3 className="font-serif font-bold text-lg text-slate-900">{e.titulo}</h3>
+                  </div>
+                  <p className="text-sm text-slate-600 leading-relaxed">{e.desc}</p>
                 </div>
-                <h3 className="text-xl font-serif font-bold text-slate-900">Hablamos ahora por WhatsApp</h3>
-              </div>
-              <p className="text-slate-600 leading-relaxed mb-6 flex-grow">
-                Contame tu situación o sacate una duda: escribime. Te atiende una persona real, no un robot de respuestas automáticas.
-              </p>
-              <a
-                href={buildWhatsAppUrl(WHATSAPP_MSG_JUBILACIONES)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-green-500 hover:bg-green-600 text-white font-medium px-6 py-3 rounded-md transition-colors inline-flex items-center justify-center shadow-md"
-              >
-                <WhatsAppIcon className="h-5 w-5 mr-2" />
-                Enviar un WhatsApp
-              </a>
+              ))}
             </div>
-
           </div>
+        </div>
+      </section>
 
-          {/* Acceso al portal */}
-          <div className="mt-8 text-center">
+      {/* Documentación */}
+      <section className="bg-white py-16 border-t border-slate-200">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-serif font-bold text-slate-900 mb-3 text-center">Documentación para la primera consulta</h2>
+          <p className="text-slate-600 leading-relaxed text-center mb-8">
+            No hace falta tenerla completa para empezar: avanzamos con lo que haya y vamos completando el resto.
+          </p>
+          <ul className="space-y-3">
+            {documentacion.map((d, i) => (
+              <li key={i} className="flex items-start">
+                <FileText className="h-5 w-5 text-amber-600 mr-3 mt-0.5 flex-shrink-0" />
+                <span className="text-slate-700">{d}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Preguntas frecuentes */}
+      <section className="bg-slate-50 py-16 border-t border-slate-200">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-serif font-bold text-slate-900 mb-8 text-center">Preguntas frecuentes</h2>
+          <div className="divide-y divide-slate-200 border-y border-slate-200">
+            {preguntas.map((p, i) => (
+              <div key={i}>
+                <button
+                  onClick={() => setAbierta(abierta === i ? null : i)}
+                  className="w-full flex justify-between items-center text-left py-4 text-slate-900 font-medium hover:text-amber-700 transition-colors"
+                  aria-expanded={abierta === i}
+                >
+                  <span className="pr-4">{p.q}</span>
+                  <ChevronRight className={`h-5 w-5 flex-shrink-0 text-amber-600 transition-transform ${abierta === i ? 'rotate-90' : ''}`} />
+                </button>
+                {abierta === i && (
+                  <p className="pb-5 text-slate-600 leading-relaxed">{p.a}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Cierre */}
+      <section className="py-16 bg-white border-t border-slate-200">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-serif font-bold text-slate-900 mb-4">¿Querés saber cómo viene tu jubilación?</h2>
+          <p className="text-slate-600 leading-relaxed mb-8">
+            Escribime por WhatsApp con tu edad y dónde aportaste. Si me escribís un día hábil antes de las 14 hs, te contesto ese mismo día; si no, el día hábil siguiente.
+          </p>
+          <a
+            href={buildWhatsAppUrl(WHATSAPP_MSG_JUBILACIONES)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-green-500 hover:bg-green-600 text-white font-medium px-6 py-3 rounded-md transition-colors inline-flex items-center justify-center shadow-md"
+          >
+            <WhatsAppIcon className="h-5 w-5 mr-2" />
+            Consultar por WhatsApp
+          </a>
+          <div className="mt-8">
             <button
               onClick={() => navigateTo('portal')}
               className="inline-flex items-center text-amber-700 hover:text-amber-800 font-medium text-sm transition-colors"
