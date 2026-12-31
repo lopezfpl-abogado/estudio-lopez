@@ -11,7 +11,7 @@
 // ----------------------------------------------------------------------------
 
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxx8awTRhfKDp8cNV_rV8YRX1B3UQ49erGNjd5fDAhB-KQEEcN2GuVjuV3eaZ5Pbf9tWg/exec';
-const SITIO = 'https://estudiolopez.ar';
+const SITIO = 'https://www.estudiolopez.ar';
 const IMAGEN_DEFECTO = SITIO + '/og-image.jpg';
 
 function escapeHtml(str) {

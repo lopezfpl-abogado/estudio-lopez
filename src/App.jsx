@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { SITIO, SEO_RUTAS } from './seo.js';
 import {
   Scale,
   Briefcase,
@@ -3677,14 +3678,24 @@ const App = () => {
   const [currentSlug, setCurrentSlug] = useState(initialState.slug);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // Título de la pestaña según la página (el de la portada viene de index.html)
+  // Título, descripción y canonical según la página (los textos están en src/seo.js)
   useEffect(() => {
-    const TITULOS = {
-      sucesiones: 'Sucesiones en la Provincia de Buenos Aires | Abogado Juan Fernando López',
+    const basePath = VIEW_TO_PATH[currentView] || '/';
+    const datos = SEO_RUTAS[basePath] || SEO_RUTAS['/'];
+    const url = SITIO + (currentSlug ? `${basePath}/${currentSlug}` : basePath);
+    const setAttr = (selector, attr, valor) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, valor);
     };
-    if (!window.__tituloBase) window.__tituloBase = document.title;
-    document.title = TITULOS[currentView] || window.__tituloBase;
-  }, [currentView]);
+    // En las notas, el título y la descripción quedan como los de su sección;
+    // el canonical sí apunta a la nota.
+    document.title = datos.titulo;
+    setAttr('meta[name="description"]', 'content', datos.descripcion);
+    setAttr('link[rel="canonical"]', 'href', url);
+    setAttr('meta[property="og:title"]', 'content', datos.titulo);
+    setAttr('meta[property="og:description"]', 'content', datos.descripcion);
+    setAttr('meta[property="og:url"]', 'content', url);
+  }, [currentView, currentSlug]);
 
   // Escuchar el botón atrás/adelante del navegador
   useEffect(() => {
