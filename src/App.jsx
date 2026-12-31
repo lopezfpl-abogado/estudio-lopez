@@ -63,7 +63,7 @@ const FloatingWhatsApp = () => (
   >
     <WhatsAppIcon className="h-7 w-7 sm:h-8 sm:w-8 text-white" />
     <span className="absolute right-full mr-3 bg-slate-900 text-white text-sm px-3 py-1.5 rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none hidden sm:block">
-      Chateá con nosotros
+      Escribime por WhatsApp
     </span>
   </a>
 );
@@ -3776,10 +3776,13 @@ const App = () => {
 
               <button onClick={() => navigateTo('quien-soy')} className={`hover:text-amber-400 transition-colors ${currentView === 'quien-soy' ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Quién soy</button>
               <button onClick={() => navigateTo('novedades')} className={`hover:text-amber-400 transition-colors ${(currentView === 'novedades' || currentView === 'novedad-post') ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Novedades</button>
-              <button onClick={() => navigateTo('blog')} className={`hover:text-amber-400 transition-colors ${(currentView === 'blog' || currentView === 'blog-post') ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Blog</button>
+              <button onClick={() => navigateTo('entrevista')} className={`hover:text-amber-400 transition-colors ${currentView === 'entrevista' ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Cómo trabajo</button>
               <button onClick={() => navigateTo('contacto')} className={`hover:text-amber-400 transition-colors ${currentView === 'contacto' ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Contacto</button>
-              <button onClick={() => navigateTo('entrevista')} className={`px-4 py-2 rounded-md font-semibold transition-colors ${currentView === 'entrevista' ? 'bg-amber-600 text-slate-900' : 'bg-amber-500 hover:bg-amber-600 text-slate-900'}`}>Cómo trabajo</button>
               <button onClick={() => navigateTo('portal')} className={`hover:text-amber-400 transition-colors ${currentView === 'portal' ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Portal del Cliente</button>
+              <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-md font-semibold transition-colors bg-amber-500 hover:bg-amber-600 text-slate-900 inline-flex items-center">
+                <WhatsAppIcon className="h-4 w-4 mr-2" />
+                Consultar
+              </a>
             </nav>
 
             {/* Mobile Menu Button */}
@@ -3787,6 +3790,8 @@ const App = () => {
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 className="text-gray-300 hover:text-white"
+                aria-label={isMobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+                aria-expanded={isMobileMenuOpen}
               >
                 {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
               </button>
@@ -3811,10 +3816,13 @@ const App = () => {
               <div className="border-t border-slate-700 my-2"></div>
               <button onClick={() => navigateTo('quien-soy')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Quién soy</button>
               <button onClick={() => navigateTo('novedades')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Novedades</button>
-              <button onClick={() => navigateTo('blog')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Blog</button>
+              <button onClick={() => navigateTo('entrevista')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Cómo trabajo</button>
               <button onClick={() => navigateTo('contacto')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Contacto</button>
-              <button onClick={() => navigateTo('entrevista')} className="block w-full text-left px-3 py-2 text-base font-semibold text-amber-400 hover:bg-slate-700 rounded-md">Cómo trabajo</button>
               <button onClick={() => navigateTo('portal')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Portal del Cliente</button>
+              <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="flex items-center w-full text-left px-3 py-2 text-base font-semibold text-amber-400 hover:bg-slate-700 rounded-md">
+                <WhatsAppIcon className="h-5 w-5 mr-2" />
+                Consultar por WhatsApp
+              </a>
             </div>
           </div>
         )}
@@ -3904,10 +3912,10 @@ const HomeView = ({ navigateTo }) => (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 relative z-10 flex flex-col md:flex-row items-center">
         <div className="md:w-3/5 md:pr-12">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold leading-tight mb-6">
-            Trayectoria, criterio y <span className="text-amber-500 text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">trato directo.</span>
+            Sucesiones y jubilaciones, con <span className="text-amber-500 text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">trato directo.</span>
           </h1>
           <p className="text-lg md:text-xl text-slate-300 mb-8 max-w-2xl">
-            Soy Juan Fernando López, abogado. Más de 35 años de oficio, con las herramientas de hoy. Atención personal, sin intermediarios.
+            Soy Juan Fernando López, abogado desde 1989. Sucesiones en toda la Provincia de Buenos Aires y jubilaciones ante el IPS y la ANSES. Atención personal, sin intermediarios.
           </p>
           <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
             <a
@@ -4043,6 +4051,7 @@ const HomeView = ({ navigateTo }) => (
 
     {/* Bloque destacado: Asesoramiento Empresarial */}
     <SucesionesBanner navigateTo={navigateTo} />
+    <JubilacionesBanner navigateTo={navigateTo} />
     <AsesoramientoEmpresarialBanner navigateTo={navigateTo} />
     {/* Sección de Novedades del Derecho (lee de Google Sheets) */}
     <NovedadesDerechoHome navigateTo={navigateTo} />
@@ -4363,6 +4372,49 @@ const JubilacionesView = ({ navigateTo }) => {
 // ============================================================================
 
 // Bloque destacado de Sucesiones para la home
+// Bloque de Jubilaciones en la portada
+const JubilacionesBanner = ({ navigateTo }) => (
+  <section className="py-16 bg-white border-b border-slate-200">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 items-center">
+        <div className="lg:col-span-3">
+          <div className="inline-flex items-center bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-4">
+            <Clock className="h-3 w-3 mr-1.5" />
+            JUBILACIONES
+          </div>
+          <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 mb-4 leading-tight">
+            Tu jubilación, en el IPS o en la ANSES.
+          </h2>
+          <p className="text-lg text-slate-600 leading-relaxed mb-8">
+            Jubilaciones y pensiones ante el IPS de la Provincia de Buenos Aires y la ANSES, incluida la jubilación docente, el reconocimiento de servicios y la elección de caja cuando aportaste a las dos. También reclamos de reajuste.
+          </p>
+          <button
+            onClick={() => navigateTo('jubilaciones')}
+            className="bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold px-6 py-3 rounded-md transition-colors inline-flex items-center shadow-md"
+          >
+            Ver cómo trabajo en jubilaciones <ArrowRight className="h-5 w-5 ml-2" />
+          </button>
+        </div>
+        <div className="lg:col-span-2">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 space-y-4 shadow-sm">
+            {[
+              'Trámites ante el IPS y la ANSES',
+              'Jubilación docente y reconocimiento de servicios',
+              'Pensiones y reclamos de reajuste',
+              'Seguimiento online del trámite',
+            ].map((t, i) => (
+              <div key={i} className="flex items-start">
+                <CheckCircle className="h-5 w-5 text-amber-500 mr-3 mt-0.5 flex-shrink-0" />
+                <p className="text-sm text-slate-700">{t}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
 const SucesionesBanner = ({ navigateTo }) => (
   <section className="py-16 bg-slate-50 border-y border-slate-200">
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
