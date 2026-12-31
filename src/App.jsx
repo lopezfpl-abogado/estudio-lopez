@@ -696,6 +696,17 @@ const renderCuerpoMarkdown = (cuerpo) => {
   });
 };
 
+// Enlace real para que Google pueda seguirlo y se pueda abrir en otra pestaña.
+// Un clic común lo maneja la app (sin recargar); con Ctrl/Cmd o botón del medio, el navegador.
+const esClicEspecial = (e) => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
+const enlaceTarjeta = (href) => ({
+  href,
+  onClick: (e) => {
+    if (esClicEspecial(e)) { e.stopPropagation(); return; }
+    e.preventDefault();
+  },
+});
+
 // Tarjeta de novedad (usada en home y en listado)
 const NovedadCard = ({ novedad, navigateTo, compact = false }) => {
   const catClass = NOVEDADES_CATEGORIA_COLORS[novedad.categoria] || NOVEDADES_CATEGORIA_COLORS['General'];
@@ -725,7 +736,7 @@ const NovedadCard = ({ novedad, navigateTo, compact = false }) => {
           </span>
         </div>
         <h3 className="font-serif font-bold text-slate-900 mb-2 leading-snug group-hover:text-amber-700 transition-colors text-base">
-          {novedad.titulo}
+          <a {...enlaceTarjeta(`/novedades/${novedad.slug}`)}>{novedad.titulo}</a>
         </h3>
         <p className="text-slate-600 text-sm leading-relaxed flex-grow line-clamp-3">
           {novedad.resumen}
@@ -1204,7 +1215,7 @@ const BlogCard = ({ entrada, navigateTo }) => {
           )}
         </div>
         <h3 className="font-serif font-bold text-slate-900 mb-2 leading-snug group-hover:text-amber-700 transition-colors text-lg">
-          {entrada.titulo}
+          <a {...enlaceTarjeta(`/blog/${entrada.slug}`)}>{entrada.titulo}</a>
         </h3>
         {entrada.subtitulo && (
           <p className="text-sm text-slate-600 italic mb-3">{entrada.subtitulo}</p>
@@ -1597,7 +1608,7 @@ const MemoriaCard = ({ memoria, navigateTo, compact = false }) => {
           )}
         </div>
         <h3 className={`font-serif font-bold text-slate-900 mb-2 leading-snug group-hover:text-amber-700 transition-colors ${compact ? 'text-base' : 'text-lg'}`}>
-          {memoria.titulo}
+          <a {...enlaceTarjeta(`/memorias/${memoria.slug}`)}>{memoria.titulo}</a>
         </h3>
         {!compact && memoria.subtitulo && (
           <p className="text-sm text-slate-600 italic mb-3">{memoria.subtitulo}</p>
@@ -3725,6 +3736,14 @@ const App = () => {
     window.scrollTo(0, 0);
   };
 
+  // Clic en un enlace del menú o del pie: la app navega sin recargar,
+  // salvo que se pida abrir en otra pestaña.
+  const linkClick = (e, view) => {
+    if (esClicEspecial(e)) return;
+    e.preventDefault();
+    navigateTo(view);
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-800 flex flex-col">
       {/* Navbar */}
@@ -3745,7 +3764,7 @@ const App = () => {
 
             {/* Desktop Menu */}
             <nav className="hidden xl:flex space-x-6 items-center whitespace-nowrap ml-8">
-              <button onClick={() => navigateTo('home')} className={`hover:text-amber-400 transition-colors ${currentView === 'home' ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Inicio</button>
+              <a href={VIEW_TO_PATH['home']} onClick={(e) => linkClick(e, 'home')} className={`hover:text-amber-400 transition-colors ${currentView === 'home' ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Inicio</a>
 
               {/* Dropdown Servicios */}
               <div className="relative group">
@@ -3756,29 +3775,29 @@ const App = () => {
                 {/* Submenú */}
                 <div className="absolute left-0 top-full pt-3 invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 z-50">
                   <div className="bg-white rounded-lg shadow-xl border border-slate-200 py-2 min-w-[260px]">
-                    <button onClick={() => navigateTo('sucesiones')} className={`w-full text-left px-5 py-2.5 text-sm hover:bg-amber-50 transition-colors flex items-center ${currentView === 'sucesiones' ? 'text-amber-700 bg-amber-50 font-semibold' : 'text-slate-700'}`}>
+                    <a href={VIEW_TO_PATH['sucesiones']} onClick={(e) => linkClick(e, 'sucesiones')} className={`w-full text-left px-5 py-2.5 text-sm hover:bg-amber-50 transition-colors flex items-center ${currentView === 'sucesiones' ? 'text-amber-700 bg-amber-50 font-semibold' : 'text-slate-700'}`}>
                       <FileText className="h-4 w-4 mr-3 text-amber-600" />
                       Sucesiones
-                    </button>
-                    <button onClick={() => navigateTo('jubilaciones')} className={`w-full text-left px-5 py-2.5 text-sm hover:bg-amber-50 transition-colors flex items-center ${currentView === 'jubilaciones' ? 'text-amber-700 bg-amber-50 font-semibold' : 'text-slate-700'}`}>
+                    </a>
+                    <a href={VIEW_TO_PATH['jubilaciones']} onClick={(e) => linkClick(e, 'jubilaciones')} className={`w-full text-left px-5 py-2.5 text-sm hover:bg-amber-50 transition-colors flex items-center ${currentView === 'jubilaciones' ? 'text-amber-700 bg-amber-50 font-semibold' : 'text-slate-700'}`}>
                       <Clock className="h-4 w-4 mr-3 text-amber-600" />
                       Jubilaciones
-                    </button>
+                    </a>
                     {/* Civil y Familia — oculto temporalmente */}
                     <div className="border-t border-slate-100 my-1"></div>
-                    <button onClick={() => navigateTo('empresas')} className={`w-full text-left px-5 py-2.5 text-sm hover:bg-amber-50 transition-colors flex items-center ${currentView === 'empresas' ? 'text-amber-700 bg-amber-50 font-semibold' : 'text-slate-700'}`}>
+                    <a href={VIEW_TO_PATH['empresas']} onClick={(e) => linkClick(e, 'empresas')} className={`w-full text-left px-5 py-2.5 text-sm hover:bg-amber-50 transition-colors flex items-center ${currentView === 'empresas' ? 'text-amber-700 bg-amber-50 font-semibold' : 'text-slate-700'}`}>
                       <Briefcase className="h-4 w-4 mr-3 text-amber-600" />
                       Asesoramiento Empresarial
-                    </button>
+                    </a>
                   </div>
                 </div>
               </div>
 
-              <button onClick={() => navigateTo('quien-soy')} className={`hover:text-amber-400 transition-colors ${currentView === 'quien-soy' ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Quién soy</button>
-              <button onClick={() => navigateTo('novedades')} className={`hover:text-amber-400 transition-colors ${(currentView === 'novedades' || currentView === 'novedad-post') ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Novedades</button>
-              <button onClick={() => navigateTo('entrevista')} className={`hover:text-amber-400 transition-colors ${currentView === 'entrevista' ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Cómo trabajo</button>
-              <button onClick={() => navigateTo('contacto')} className={`hover:text-amber-400 transition-colors ${currentView === 'contacto' ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Contacto</button>
-              <button onClick={() => navigateTo('portal')} className={`hover:text-amber-400 transition-colors ${currentView === 'portal' ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Portal del Cliente</button>
+              <a href={VIEW_TO_PATH['quien-soy']} onClick={(e) => linkClick(e, 'quien-soy')} className={`hover:text-amber-400 transition-colors ${currentView === 'quien-soy' ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Quién soy</a>
+              <a href={VIEW_TO_PATH['novedades']} onClick={(e) => linkClick(e, 'novedades')} className={`hover:text-amber-400 transition-colors ${(currentView === 'novedades' || currentView === 'novedad-post') ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Novedades</a>
+              <a href={VIEW_TO_PATH['entrevista']} onClick={(e) => linkClick(e, 'entrevista')} className={`hover:text-amber-400 transition-colors ${currentView === 'entrevista' ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Cómo trabajo</a>
+              <a href={VIEW_TO_PATH['contacto']} onClick={(e) => linkClick(e, 'contacto')} className={`hover:text-amber-400 transition-colors ${currentView === 'contacto' ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Contacto</a>
+              <a href={VIEW_TO_PATH['portal']} onClick={(e) => linkClick(e, 'portal')} className={`hover:text-amber-400 transition-colors ${currentView === 'portal' ? 'text-amber-500 border-b-2 border-amber-500' : ''}`}>Portal del Cliente</a>
               <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-md font-semibold transition-colors bg-amber-500 hover:bg-amber-600 text-slate-900 inline-flex items-center">
                 <WhatsAppIcon className="h-4 w-4 mr-2" />
                 Consultar
@@ -3803,22 +3822,22 @@ const App = () => {
         {isMobileMenuOpen && (
           <div className="xl:hidden bg-slate-800 border-t border-slate-700">
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-              <button onClick={() => navigateTo('home')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Inicio</button>
+              <a href={VIEW_TO_PATH['home']} onClick={(e) => linkClick(e, 'home')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Inicio</a>
 
               {/* Grupo Servicios */}
               <div className="px-3 pt-3 pb-1 text-xs font-bold text-amber-500 uppercase tracking-wider">Servicios</div>
-              <button onClick={() => navigateTo('sucesiones')} className="block w-full text-left pl-6 pr-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Sucesiones</button>
-              <button onClick={() => navigateTo('jubilaciones')} className="block w-full text-left pl-6 pr-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Jubilaciones</button>
+              <a href={VIEW_TO_PATH['sucesiones']} onClick={(e) => linkClick(e, 'sucesiones')} className="block w-full text-left pl-6 pr-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Sucesiones</a>
+              <a href={VIEW_TO_PATH['jubilaciones']} onClick={(e) => linkClick(e, 'jubilaciones')} className="block w-full text-left pl-6 pr-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Jubilaciones</a>
               {/* Civil y Familia — oculto temporalmente */}
-              <button onClick={() => navigateTo('empresas')} className="block w-full text-left pl-6 pr-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Asesoramiento Empresarial</button>
+              <a href={VIEW_TO_PATH['empresas']} onClick={(e) => linkClick(e, 'empresas')} className="block w-full text-left pl-6 pr-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Asesoramiento Empresarial</a>
 
               {/* Resto del menú */}
               <div className="border-t border-slate-700 my-2"></div>
-              <button onClick={() => navigateTo('quien-soy')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Quién soy</button>
-              <button onClick={() => navigateTo('novedades')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Novedades</button>
-              <button onClick={() => navigateTo('entrevista')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Cómo trabajo</button>
-              <button onClick={() => navigateTo('contacto')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Contacto</button>
-              <button onClick={() => navigateTo('portal')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Portal del Cliente</button>
+              <a href={VIEW_TO_PATH['quien-soy']} onClick={(e) => linkClick(e, 'quien-soy')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Quién soy</a>
+              <a href={VIEW_TO_PATH['novedades']} onClick={(e) => linkClick(e, 'novedades')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Novedades</a>
+              <a href={VIEW_TO_PATH['entrevista']} onClick={(e) => linkClick(e, 'entrevista')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Cómo trabajo</a>
+              <a href={VIEW_TO_PATH['contacto']} onClick={(e) => linkClick(e, 'contacto')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Contacto</a>
+              <a href={VIEW_TO_PATH['portal']} onClick={(e) => linkClick(e, 'portal')} className="block w-full text-left px-3 py-2 text-base font-medium hover:bg-slate-700 rounded-md">Portal del Cliente</a>
               <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="flex items-center w-full text-left px-3 py-2 text-base font-semibold text-amber-400 hover:bg-slate-700 rounded-md">
                 <WhatsAppIcon className="h-5 w-5 mr-2" />
                 Consultar por WhatsApp
@@ -3866,17 +3885,17 @@ const App = () => {
           <div>
             <h3 className="text-white font-semibold mb-4 border-b border-slate-700 pb-2">Enlaces Rápidos</h3>
             <ul className="space-y-2 text-sm">
-              <li><button onClick={() => navigateTo('home')} className="hover:text-amber-500 transition-colors">Inicio</button></li>
-              <li><button onClick={() => navigateTo('sucesiones')} className="hover:text-amber-500 transition-colors">Sucesiones</button></li>
-              <li><button onClick={() => navigateTo('jubilaciones')} className="hover:text-amber-500 transition-colors">Jubilaciones</button></li>
+              <li><a href={VIEW_TO_PATH['home']} onClick={(e) => linkClick(e, 'home')} className="hover:text-amber-500 transition-colors">Inicio</a></li>
+              <li><a href={VIEW_TO_PATH['sucesiones']} onClick={(e) => linkClick(e, 'sucesiones')} className="hover:text-amber-500 transition-colors">Sucesiones</a></li>
+              <li><a href={VIEW_TO_PATH['jubilaciones']} onClick={(e) => linkClick(e, 'jubilaciones')} className="hover:text-amber-500 transition-colors">Jubilaciones</a></li>
               {/* Civil y Familia — oculto temporalmente */}
-              <li><button onClick={() => navigateTo('empresas')} className="hover:text-amber-500 transition-colors">Asesoramiento Empresarial</button></li>
-              <li><button onClick={() => navigateTo('entrevista')} className="hover:text-amber-500 transition-colors">Cómo trabajo</button></li>
-              <li><button onClick={() => navigateTo('quien-soy')} className="hover:text-amber-500 transition-colors">Quién soy</button></li>
-              <li><button onClick={() => navigateTo('novedades')} className="hover:text-amber-500 transition-colors">Novedades del Derecho</button></li>
-              <li><button onClick={() => navigateTo('blog')} className="hover:text-amber-500 transition-colors">Blog</button></li>
-              <li><button onClick={() => navigateTo('contacto')} className="hover:text-amber-500 transition-colors">Contacto</button></li>
-              <li><button onClick={() => navigateTo('portal')} className="hover:text-amber-500 transition-colors">Portal del Cliente</button></li>
+              <li><a href={VIEW_TO_PATH['empresas']} onClick={(e) => linkClick(e, 'empresas')} className="hover:text-amber-500 transition-colors">Asesoramiento Empresarial</a></li>
+              <li><a href={VIEW_TO_PATH['entrevista']} onClick={(e) => linkClick(e, 'entrevista')} className="hover:text-amber-500 transition-colors">Cómo trabajo</a></li>
+              <li><a href={VIEW_TO_PATH['quien-soy']} onClick={(e) => linkClick(e, 'quien-soy')} className="hover:text-amber-500 transition-colors">Quién soy</a></li>
+              <li><a href={VIEW_TO_PATH['novedades']} onClick={(e) => linkClick(e, 'novedades')} className="hover:text-amber-500 transition-colors">Novedades del Derecho</a></li>
+              <li><a href={VIEW_TO_PATH['blog']} onClick={(e) => linkClick(e, 'blog')} className="hover:text-amber-500 transition-colors">Blog</a></li>
+              <li><a href={VIEW_TO_PATH['contacto']} onClick={(e) => linkClick(e, 'contacto')} className="hover:text-amber-500 transition-colors">Contacto</a></li>
+              <li><a href={VIEW_TO_PATH['portal']} onClick={(e) => linkClick(e, 'portal')} className="hover:text-amber-500 transition-colors">Portal del Cliente</a></li>
             </ul>
           </div>
           <div>
